@@ -1,0 +1,109 @@
+database structuring for an international retailer for normalization (reducing redundancy and making queries more efficient)
+
+
+
+
+----new features
+-normalized database (became 6 tables)
+-generated unique customer id with UUID converted into binary (blob data type)
+-generated address id 
+
+
+----more features
+-trigger for adding new customer
+-trigger for adding new record
+-change order status from 'In Process' to 'Shipped'
+-index or pointers to customers with large deals or multiple medium deals
+
+
+--switched to using sqlalchemy and pandas in jupyter notebook instead for ease of manipulating dataframes to: create customer_id fpr a customer table, address_id for an address table, row_id for an orderline table, merging dataframes based on columns, inserting customer_ids based on the order_ids
+-
+
+--write data to MySQL ORM 
+
+-used dictionary to add customer_id to tables with customer names
+-used merge on customer_id to add 
+
+
+----techniques
+--common table expression
+--window functions
+--temporary table
+--stored procedures
+--DDL, DML
+
+	
+--stored procedures
+	-all orders that have not been shipped (in process, on hold, cancelled, resolved, disputed)
+	-new MSRP (update the product table but not effect the other tables)
+	-how to do a new order from an existing customer that generates an order_id
+
+
+
+
+
+
+
+customers as c
+-
+customer_id VARCHAR(40) PK
+customer VARCHAR(50)
+contact_last_name VARCHAR(32)
+contact_first_name VARCHAR(32)
+phone_number VARCHAR(20)
+address_id INT
+
+
+address as a
+-
+address_id INT PK
+customer_id VARCHAR(40)
+territory VARCHAR(32)
+country VARCHAR(32)
+state VARCHAR(32)
+postal_code VARCHAR(32)
+address_1 VARCHAR(75)
+address_2 VARCHAR(75)
+
+
+orders as o
+----
+order_id PK INT
+customer_id VARCHAR(40)
+total_quantity INT
+order_status VARCHAR(32)
+order_date DATE
+total_sales DOUBLE
+qtr_ir INT
+month_id INT
+year_ir INT
+
+
+orderitem as or
+---
+order_id INT PK
+product_id VARCHAR(10) PK
+customer_id VARCHAR(40)
+quantity INT
+price_each DOUBLE
+deal_size VARCHAR(6)
+
+
+product as p
+------------
+product_id VARCHAR(10) PK
+product_line VARCHAR(20)
+MSRP
+
+
+orderline as ol
+----
+order_line INT PK
+product_id INT PK
+
+
+
+
+
+
+
